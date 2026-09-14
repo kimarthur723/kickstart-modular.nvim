@@ -73,4 +73,19 @@ vim.opt.smartindent = true
 vim.opt.wrap = false
 vim.opt.colorcolumn = '80'
 
+vim.diagnostic.config({
+  virtual_text = true,
+  float = { border = "rounded" },
+})
+
+-- Soft wrap text files at word boundaries
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'text', 'markdown' },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
+})
+
+
 -- vim: ts=2 sts=2 sw=2 et

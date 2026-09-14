@@ -1,4 +1,8 @@
-vim.g.python3_host_prog = 'C:/Users/ArthurKim/AppData/Local/Python/pythoncore-3.14t-64/python3.14t.exe'
+if vim.fn.has 'win32' == 1 then
+  vim.g.python3_host_prog = 'C:/Users/ArthurKim/AppData/Local/Python/pythoncore-3.14t-64/python3.14t.exe'
+else
+  vim.fn.setenv('PATH', vim.fn.expand '/opt/homebrew/opt/ruby/bin:$PATH')
+end
 
 -- Set <space> as the leader key
 -- See `:help mapleader`
