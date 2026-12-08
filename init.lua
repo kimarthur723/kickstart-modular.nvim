@@ -1,6 +1,7 @@
-if vim.fn.has 'win32' == 1 then
-  vim.g.python3_host_prog = 'C:/Users/ArthurKim/AppData/Local/Python/pythoncore-3.14t-64/python3.14t.exe'
-else
+-- No plugin here uses the Python remote-plugin provider (LSPs don't need it).
+vim.g.loaded_python3_provider = 0
+
+if vim.fn.has 'win32' == 0 then
   vim.fn.setenv('PATH', vim.fn.expand '/opt/homebrew/opt/ruby/bin:$PATH')
 end
 
@@ -18,6 +19,9 @@ require 'options'
 
 -- [[ Basic Keymaps ]]
 require 'keymaps'
+
+-- [[ Per-project :make setup (machine-local, optional) ]]
+pcall(require, 'build')
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 require 'lazy-bootstrap'
