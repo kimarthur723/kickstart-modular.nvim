@@ -130,9 +130,6 @@ local servers = {
 
   -- Lint and format for Python (standalone binary).
   ruff = {},
-
-  gopls = {},
-  yamlls = {},
   -- tsc = {},
   --
   -- Some languages (like rust) have entire language plugins that can be useful:
