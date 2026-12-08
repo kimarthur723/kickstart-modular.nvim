@@ -5,16 +5,11 @@ vim.pack.add { gh 'stevearc/conform.nvim' }
 require('conform').setup {
   notify_on_error = false,
   format_on_save = function(bufnr)
-    -- You can specify filetypes to autoformat on save here:
-    local enabled_filetypes = {
-      -- lua = true,
-      -- python = true,
-    }
-    if enabled_filetypes[vim.bo[bufnr].filetype] then
-      return { timeout_ms = 500 }
-    else
-      return nil
-    end
+    -- Format on save everywhere except these filetypes (kept from the lazy.nvim
+    -- config; upstream kickstart now uses an opt-in list instead).
+    local disabled_filetypes = { c = true, cpp = true, python = true }
+    if disabled_filetypes[vim.bo[bufnr].filetype] then return nil end
+    return { timeout_ms = 500 }
   end,
   default_format_opts = {
     lsp_format = 'fallback', -- Use external formatters if configured below, otherwise use LSP formatting. Set to `false` to disable LSP formatting entirely.

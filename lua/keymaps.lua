@@ -5,6 +5,9 @@
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+-- use leader e to open oil file explorer
+vim.keymap.set('n', '<leader>e', '<cmd>Oil<cr>', { desc = 'Open file explorer' })
+
 -- Diagnostic Config & Keymaps
 --  See `:help vim.diagnostic.Opts`
 vim.diagnostic.config {

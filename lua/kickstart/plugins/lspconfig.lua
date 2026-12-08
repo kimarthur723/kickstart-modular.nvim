@@ -65,6 +65,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --
     -- When you move your cursor, the highlights will be cleared (the second autocommand).
     local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+    -- Let pyright own hover for Python; ruff only lints and formats.
+    if client and client.name == 'ruff' then client.server_capabilities.hoverProvider = false end
+
     if client and client:supports_method('textDocument/documentHighlight', event.buf) then
       local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
       vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
@@ -103,9 +107,32 @@ vim.api.nvim_create_autocmd('LspAttach', {
 --  See `:help lsp-config` for information about keys and how to configure
 ---@type table<string, vim.lsp.Config>
 local servers = {
-  -- clangd = {},
-  -- gopls = {},
-  -- pyright = {},
+  clangd = {
+    cmd = {
+      'clangd',
+      '--background-index',
+      '--clang-tidy',
+      '--header-insertion=never',
+      '--completion-style=detailed',
+      '--pch-storage=memory',
+    },
+  },
+
+  -- Types, navigation, rename. Needs Node. Picks its interpreter from the
+  -- nearest pyrightconfig.json, so look for that before any other marker.
+  pyright = {
+    root_markers = {
+      'pyrightconfig.json',
+      { 'pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile' },
+      '.git',
+    },
+  },
+
+  -- Lint and format for Python (standalone binary).
+  ruff = {},
+
+  gopls = {},
+  yamlls = {},
   -- tsc = {},
   --
   -- Some languages (like rust) have entire language plugins that can be useful:
@@ -143,6 +170,7 @@ local servers = {
     ---@type lspconfig.settings.lua_ls
     settings = {
       Lua = {
+        completion = { callSnippet = 'Replace' },
         format = { enable = false }, -- Disable formatting (formatting is done by stylua)
       },
     },
