@@ -188,9 +188,6 @@ return {
         -- Lint and format for Python (standalone binary).
         ruff = {},
 
-        gopls = {},
-        yamlls = {},
-
         lua_ls = {
           settings = {
             Lua = {
